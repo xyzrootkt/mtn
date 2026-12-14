@@ -1,6 +1,7 @@
 import glyde
 import glyde/api
 import glyde/message
+import sqlight
 
 pub type Command {
   Command(
@@ -12,9 +13,16 @@ pub type Command {
 }
 
 pub type AiAPI {
-  AiAPI(key: String, model: String, url: String)
+  AiAPI(key: String, model: String, url: String, system_prompt: String)
 }
 
 pub type Config {
-  Config(token: String, prefix: String, ai: AiAPI)
+  Config(
+    token: String,
+    prefix: String,
+    id: String,
+    admin_ids: List(String),
+    db: sqlight.Connection,
+    ai: AiAPI,
+  )
 }

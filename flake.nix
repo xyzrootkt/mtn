@@ -19,6 +19,10 @@
         rebar3
         git
         watchexec
+        sqlite
+        gcc
+        gnumake
+        pkg-config
       ];
 
       shellHook = ''
